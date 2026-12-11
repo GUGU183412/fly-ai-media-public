@@ -1,0 +1,4 @@
+interface:
+  display_name: "FLY AI Universal"
+  short_description: "Create images, video, music and voices with FLY AI"
+  default_prompt: "Use $fly-ai-universal to show available media capabilities or create media after first-use setup."

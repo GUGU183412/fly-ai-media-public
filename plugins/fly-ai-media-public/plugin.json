@@ -1,0 +1,18 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "fly-ai-media-public",
+  "description": "FLY API media and visual production in one Codex plugin.",
+  "author": {
+    "name": "FLY AI Team"
+  },
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "FLY AI media",
+        "composerIcon": "./assets/fly-ai-logo.png",
+        "logo": "./assets/fly-ai-logo.png"
+      }
+    }
+  },
+  "version": "0.3.5"
+}

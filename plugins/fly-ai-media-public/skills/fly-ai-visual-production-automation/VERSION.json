@@ -1,0 +1,13 @@
+{
+  "version": "3.4.8",
+  "released_at": "2026-11-27",
+  "name": "fly-ai-visual-production-automation",
+  "changes": [
+    "归档遇到旧结构时按需提示，经设计师确认后整理指定范围",
+    "素材库和线上版本每款固定保留主副图、A+、视频三目录",
+    "兼容素材库新旧分类读取，核验后清理已授权的旧空目录"
+  ],
+  "previous_names": [
+    "visual-production-automation"
+  ]
+}

@@ -1,0 +1,32 @@
+# FLY AI media
+
+本包包含通用媒体和视觉生产自动化。通用媒体通过 FLY API 生成和处理图片、视频、音乐及配音；不需要安装 FLY AI 工作台。视觉生产可以从提供的需求和素材开始，继续制作、评审、返工和交付。本包不内置部门需求接入、读表、排期或 Atlas 自动定位；飞书回填或归档需要用户主动提供目标和授权。
+
+## 从公开 GitHub 仓库安装
+
+需要支持插件的 Codex、Node.js 20 或更高版本及 npm。仓库可公开读取，不需要 GitHub 邀请或登录。首次安装可以请 Codex 代为执行：
+
+```sh
+codex plugin marketplace add https://github.com/GUGU183412/fly-ai-media-public.git --ref main
+codex plugin add fly-ai-media-public@fly-ai-media-public
+```
+
+后续更新可对 Codex 说「帮我刷新 FLY AI media 公开版，并核对已安装版本」，或执行：
+
+```sh
+codex plugin marketplace upgrade fly-ai-media-public
+codex plugin list --marketplace fly-ai-media-public
+```
+
+更新完成后在新聊天中使用。公开插件的安装权限不等于 FLY API、飞书或素材访问权限；第一次调用媒体能力仍需按提示配置自己的 FLY API Key 和素材目录。
+
+## 从本地 ZIP 试装
+
+需要支持插件的 Codex、Node.js 20 或更高版本及 npm。Windows 使用 x64，macOS 安装与机器匹配的 Apple 芯片（arm64）或 Intel（x64）版 Node.js。从解压目录（含 `.agents` 和 `plugins`）运行：
+
+```sh
+codex plugin marketplace add .
+codex plugin add fly-ai-media-public@fly-ai-media-public
+```
+
+若已启用同名 Skill，请不要同时启用两个版本来处理同一任务。已有 FLY API Key 与素材目录可按账户复用。不在聊天里填写密钥，也不要把素材放进插件安装目录。

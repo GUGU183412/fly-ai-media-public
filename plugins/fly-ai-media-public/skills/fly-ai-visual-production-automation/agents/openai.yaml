@@ -1,0 +1,4 @@
+interface:
+  display_name: "FLY AI 视觉生产自动化"
+  short_description: "支持图片视频制作，以及独立素材检查、缩放压缩、整理和Atlas归档"
+  default_prompt: "使用 $fly-ai-visual-production-automation 处理我的视觉制作或独立素材请求。素材按最长边2048px、单张5MB整理，归档使用SKU加品名的变体文件夹，图片保留原名。"

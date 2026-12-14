@@ -18,7 +18,7 @@ import {
 } from './media-model-catalog.mjs'
 
 const catalog = getPublicModelCatalog()
-const imageModel = { type: 'string', enum: catalog.image.models, default: catalog.image.defaultModel, description: 'G-2.0 is for legacy compatibility only.' }
+const imageModel = { type: 'string', enum: catalog.image.models, default: catalog.image.defaultModel, description: 'Flare and Sunburst are GPT image 2.5 API variants. Unqualified GPT image 2.5 is CLI-only.' }
 const imageResolutions = model => catalog.image.modelResolutions[model] ?? catalog.image.resolutions
 const imageSpecificProperties = { ...bananaProperties, seedream55: seedreamProperties }
 

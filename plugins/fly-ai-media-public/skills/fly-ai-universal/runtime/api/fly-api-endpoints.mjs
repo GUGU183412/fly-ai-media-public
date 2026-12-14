@@ -7,10 +7,6 @@ export const flyApiEndpoints = Object.freeze({
   image: Object.freeze({
     banana3: Object.freeze(banana3Endpoints),
     seedream55: Object.freeze({ edit: 'https://www.runninghub.ai/openapi/v2/dola-Seedream-5.5/image-to-image' }),
-    banana21: Object.freeze({
-      generate: 'https://www.runninghub.ai/openapi/v2/rhart-image-n-nb21/text-to-image',
-      edit: 'https://www.runninghub.ai/openapi/v2/rhart-image-n-nb21/image-to-image',
-    }),
     flare: Object.freeze({
       generate: 'https://www.runninghub.ai/openapi/v2/rhart-image-g-2.5/flare/text-to-image',
       edit: 'https://www.runninghub.ai/openapi/v2/rhart-image-g-2.5/flare/image-to-image',
@@ -22,14 +18,6 @@ export const flyApiEndpoints = Object.freeze({
     fast: Object.freeze({
       generate: 'https://www.runninghub.ai/openapi/v2/rhart-image-n-g31-flash/text-to-image',
       edit: 'https://www.runninghub.ai/openapi/v2/rhart-image-n-g31-flash/image-to-image',
-    }),
-    quality: Object.freeze({
-      generate: 'https://www.runninghub.ai/openapi/v2/rhart-image-n-pro/text-to-image',
-      edit: 'https://www.runninghub.ai/openapi/v2/rhart-image-n-pro/edit',
-    }),
-    design: Object.freeze({
-      generate: 'https://www.runninghub.ai/openapi/v2/rhart-image-g-2/text-to-image',
-      edit: 'https://www.runninghub.ai/openapi/v2/rhart-image-g-2/image-to-image',
     }),
   }),
   video: Object.freeze({

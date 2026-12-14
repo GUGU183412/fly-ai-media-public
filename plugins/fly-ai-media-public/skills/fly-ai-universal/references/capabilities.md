@@ -13,17 +13,13 @@ The CLI keeps Banana 2, one image, 2K as the existing generic default. For a new
 | Model | Use and limits |
 |---|---|
 | Banana 2 | Balanced default; up to 6 references |
-| Banana 2.1 | Text-to-image or reference editing; up to 14 images, 10 MB per image, and 20000 prompt characters |
 | Banana 3 | Generation/editing, 1K/2K/4K/8K, up to 14 references at 15 MB each; optional search or a separate SVG layering mode |
 | Seedream 5.5 | Reference-based editing only; 1–10 images at up to 30 MB each; 1K/1.5K/2K/4K, optional PNG transparency |
-| Banana pro | Commercial visuals, complex compositions; up to 6 references |
-| Flare | New 2.5 generation/editing; up to 10 references, 50 MB per image, 20000 prompt characters |
-| Sunburst | New 2.5 generation/editing; up to 10 references, 50 MB per image, 20000 prompt characters |
-| G-2.0 | Legacy compatibility only; do not recommend for new work |
+| GPT image 2.5 Flare (`Flare`) | New 2.5 generation/editing; up to 10 references, 50 MB per image, 20000 prompt characters |
+| GPT image 2.5 Sunburst (`Sunburst`) | New 2.5 generation/editing; up to 10 references, 50 MB per image, 20000 prompt characters |
 
-Banana 2 and Banana 2.1 ratios: `1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 5:4, 4:5, 21:9, 1:4, 4:1, 1:8, 8:1`.
-Banana pro uses that set without `1:4, 4:1, 1:8, 8:1`.
-Flare, Sunburst and G-2.0: `1:1, 2:3, 3:2, 4:5, 5:4, 4:3, 3:4, 16:9, 9:16, 21:9, 9:21, 2:1, 1:2, 3:1, 1:3`.
+Banana 2 ratios: `1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 5:4, 4:5, 21:9, 1:4, 4:1, 1:8, 8:1`.
+Flare and Sunburst: `1:1, 2:3, 3:2, 4:5, 5:4, 4:3, 3:4, 16:9, 9:16, 21:9, 9:21, 2:1, 1:2, 3:1, 1:3`.
 
 `fly.image.presets` lists 17 creative presets locally. Read [presets and music](presets-and-music.md) for selecting and applying one.
 For the new model-specific switches, see [advanced media models](advanced-media-models.md).

@@ -3,7 +3,7 @@ import { banana3Model, banana3AspectRatios, banana3MaxReferenceBytes } from './w
 import { seedream55Model, seedream55AspectRatios, seedream55MaxReferenceBytes } from './workbench-037/seedream55.mjs'
 import { happyWanModel, happyWanAspectRatios, happyWanResolutions, happyWanDurations } from './workbench-037/happywan.mjs'
 
-const imageModels = ['Banana 2', 'Banana 2.1', 'Banana pro', 'G-2.0', 'Flare', 'Sunburst', banana3Model, seedream55Model]
+const imageModels = ['Banana 2', banana3Model, seedream55Model, 'Flare', 'Sunburst']
 const videoModels = ['Seedance 2.0 Mini', 'Seedance 2.0', 'MiniMax H3', 'MiniMax H3 QF', happyWanModel]
 const imageResolutions = ['1K', '2K', '4K']
 const videoResolutions = ['480p', '720p', '1080p']
@@ -15,20 +15,11 @@ const imageAspectRatios = {
     '1:1', '16:9', '9:16', '4:3', '3:4', '3:2', '2:3', '5:4', '4:5',
     '21:9', '1:4', '4:1', '1:8', '8:1',
   ],
-  'Banana pro': [
-    '1:1', '16:9', '9:16', '4:3', '3:4', '3:2', '2:3', '5:4', '4:5',
-    '21:9',
-  ],
-  'G-2.0': [
-    '1:1', '16:9', '9:16', '4:3', '3:4', '3:2', '2:3', '5:4', '4:5',
-    '21:9', '9:21', '2:1', '1:2', '3:1', '1:3',
-  ],
 }
 
 for (const model of ['Flare', 'Sunburst']) {
   imageAspectRatios[model] = ['1:1', '2:3', '3:2', '4:5', '5:4', '4:3', '3:4', '16:9', '9:16', '21:9', '9:21', '2:1', '1:2', '3:1', '1:3']
 }
-imageAspectRatios['Banana 2.1'] = [...imageAspectRatios['Banana 2']]
 imageAspectRatios[banana3Model] = [...banana3AspectRatios, 'original']
 imageAspectRatios[seedream55Model] = [...seedream55AspectRatios, 'original']
 const videoSettings = {
@@ -42,11 +33,8 @@ const videoSettings = {
 const modelProfiles = {
   image: {
     'Banana 2': 'fast',
-    'Banana 2.1': 'banana21',
     [banana3Model]: 'banana3',
     [seedream55Model]: 'seedream55',
-    'Banana pro': 'quality',
-    'G-2.0': 'design',
     Flare: 'flare',
     Sunburst: 'sunburst',
   },
@@ -62,11 +50,8 @@ const modelProfiles = {
 const profileModels = {
   image: {
     fast: 'Banana 2',
-    banana21: 'Banana 2.1',
     banana3: banana3Model,
     seedream55: seedream55Model,
-    quality: 'Banana pro',
-    design: 'G-2.0',
     flare: 'Flare',
     sunburst: 'Sunburst',
   },
@@ -84,9 +69,9 @@ const catalog = {
     models: imageModels,
     defaultModel: 'Banana 2',
     counts: [1, 2, 4, 6],
-    maxReferences: { 'Banana 2': 6, 'Banana 2.1': 14, 'Banana pro': 6, 'G-2.0': 6, Flare: 10, Sunburst: 10, [banana3Model]: 14, [seedream55Model]: 10 },
-    maxReferenceBytes: { 'Banana 2.1': 10 * 1024 ** 2, Flare: 50 * 1024 ** 2, Sunburst: 50 * 1024 ** 2, [banana3Model]: banana3MaxReferenceBytes, [seedream55Model]: seedream55MaxReferenceBytes },
-    maxPromptLength: { 'Banana 2.1': 20000, Flare: 20000, Sunburst: 20000 },
+    maxReferences: { 'Banana 2': 6, Flare: 10, Sunburst: 10, [banana3Model]: 14, [seedream55Model]: 10 },
+    maxReferenceBytes: { Flare: 50 * 1024 ** 2, Sunburst: 50 * 1024 ** 2, [banana3Model]: banana3MaxReferenceBytes, [seedream55Model]: seedream55MaxReferenceBytes },
+    maxPromptLength: { Flare: 20000, Sunburst: 20000 },
     resolutions: imageResolutions,
     modelResolutions: { [banana3Model]: [...imageResolutions, '8K'], [seedream55Model]: ['1K', '1.5K', '2K', '4K'] },
     aspectRatios: imageAspectRatios,
@@ -121,7 +106,9 @@ export const resolvePublicMediaModel = (kind, { model, profile } = {}) => {
   const legacyProfiles = profileModels[kind]
   if (!config || !legacyProfiles) inputInvalid(`Media kind ${kind} is not supported.`)
 
-  const resolvedModel = model ?? legacyProfiles[profile] ?? config.defaultModel
+  const selected = kind === 'image' && ['GPT image 2.5 Flare', 'GPT image 2.5 Sunburst'].includes(model)
+    ? model.slice('GPT image 2.5 '.length) : model
+  const resolvedModel = selected ?? legacyProfiles[profile] ?? config.defaultModel
   assertCatalogValue(resolvedModel, config.models, 'Model')
   if (profile !== undefined && legacyProfiles[profile] === undefined) {
     inputInvalid(`Profile is not supported.`)

@@ -10,7 +10,8 @@ import {
   buildFlyApiImageRequest,
   resolveFlyApiImageEndpoint,
 } from './fly-api-image.mjs'
-import { buildMusicRequest, onlyMusicTracks } from './fly-api-music.mjs'
+import { buildMotionRequest } from './fly-api-motion.mjs'
+import { buildMusicRequest, musicEndpoint, onlyMusicTracks } from './fly-api-music.mjs'
 import { buildFlyApiImageOperationRequest } from './fly-api-image-operations.mjs'
 import { buildQfVideoRequest } from './fly-api-qf-video.mjs'
 import { createFlyApiUploader } from './fly-api-upload.mjs'
@@ -30,6 +31,7 @@ const implementedCapabilityNames = new Set([
   'fly.image.edit',
   'fly.image.presets',
   'fly.video.generate',
+  'fly.motion.clone',
   'fly.audio.clone',
   'fly.audio.generate',
   'fly.music.generate',
@@ -217,6 +219,10 @@ export const createFlyApiAdapter = ({
         const [voice] = await referenceStore.persist(taskId, [validated.voice])
         return { ...validated, voice }
       }
+      if (capability === 'fly.motion.clone') {
+        const [characterImage, motionVideo] = await referenceStore.persist(taskId, [validated.characterImage, validated.motionVideo])
+        return { ...validated, characterImage, motionVideo }
+      }
       if (['fly.image.cutout', 'fly.image.upscale', 'fly.image.decompose'].includes(capability)) {
         const [source] = await referenceStore.persist(taskId, [validated.source])
         return { ...validated, source }
@@ -260,10 +266,29 @@ export const createFlyApiAdapter = ({
         })
       }
 
+      if (capability === 'fly.motion.clone') {
+        const { characterImage, motionVideo } = input
+        const validated = validateMediaInput(capability, {
+          ...input,
+          characterImage: isPreparedReference(characterImage) ? toValidatableReference(characterImage) : characterImage,
+          motionVideo: isPreparedReference(motionVideo) ? toValidatableReference(motionVideo) : motionVideo,
+        })
+        if (![characterImage, motionVideo].every(isPreparedReference)) {
+          throw new FlyError('INPUT_INVALID', 'Prepare the character and motion files first.')
+        }
+        const { durationSeconds } = await inspectMediaImpl({ mediaPath: motionVideo.path })
+        if (!Number.isFinite(durationSeconds) || durationSeconds <= 0 || durationSeconds > 10) {
+          throw new FlyError('REFERENCE_DURATION_INVALID', 'Motion video must be readable and no longer than 10 seconds.')
+        }
+        const uploaded = await uploader.upload(flyApiKey, [characterImage, motionVideo])
+        return client.create({ url: endpoints.motion, flyApiKey, idempotencyKey,
+          body: buildMotionRequest(uploaded, validated.duration) })
+      }
+
       if (capability === 'fly.music.generate') {
         const validated = validateMediaInput(capability, input)
         return onlyMusicTracks(await client.createOnce({
-          url: endpoints.music, flyApiKey, idempotencyKey, body: buildMusicRequest(validated),
+          url: musicEndpoint(endpoints, validated), flyApiKey, idempotencyKey, body: buildMusicRequest(validated),
           timeoutMs: musicSubmitTimeoutMs,
         }))
       }

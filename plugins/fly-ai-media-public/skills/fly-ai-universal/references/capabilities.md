@@ -69,9 +69,13 @@ adaptive ratio. Text ratios: `1:1, 2:3, 3:2, 3:4, 4:3, 9:16, 16:9, 21:9`
 Seedance exposes `generateAudio: true/false`, default true.
 H3 and H3 QF do not expose an audio toggle; omit that field. HappyWan uses its own `happyWan` options and supports a returned last frame.
 
+## Motion transfer
+
+`fly.motion.clone` uses H3 QF (not MiniMax H3 QF). Provide one authorized `characterImage` (image) and one `motionVideo` (video up to 10 seconds), each a typed local reference. Optional `duration` is a positive integer in seconds (default 5); output is one 720p video at original ratio. No prompt, first-frame preprocessing, resolution or aspect ratio parameter. Do not replay old preprocessing jobs.
+
 ## Voices
 
-`fly.audio.clone` uses Index TTS2 for exact `text` and one audio `voice` (the old `QF Audio Clone` name is still accepted).
+`fly.audio.clone` uses Index TTS2 for exact `text` and one audio `voice`.
 Recommend 10–30 seconds of clear single-speaker speech; client guidance
 requires at least 5 seconds.
 
@@ -79,7 +83,7 @@ requires at least 5 seconds.
 
 ## Music
 
-`fly.music.generate` is separate from voice cloning. Suno V5.5 accepts a title (80 characters), lyrics (5000) and style tags (1000), no source audio. One task can return several playable tracks. Use the [music workflow](presets-and-music.md) for one-sentence ideas and downloads.
+`fly.music.generate`: choose Suno V6 for a `description` (1–3000 characters, optional boolean `instrumental`) or custom lyrics. Suno V6 and Suno V5.5 accept `title` (80), `lyrics` (5000) and `tags` (1000) together. No references. Verify every playable track. See [music workflow](presets-and-music.md).
 
 ## References and batches
 

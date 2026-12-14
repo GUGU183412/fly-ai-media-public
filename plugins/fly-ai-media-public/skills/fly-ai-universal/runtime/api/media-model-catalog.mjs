@@ -85,7 +85,7 @@ const catalog = {
     aspectRatios: videoAspectRatios,
   },
   audio: {
-    models: ['Index TTS2', 'QF Audio Clone'],
+    models: ['Index TTS2'],
     defaultModel: 'Index TTS2',
     minimumVoiceSeconds: 5,
     recommendedVoiceSeconds: [10, 30],

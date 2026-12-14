@@ -28,7 +28,7 @@ Use exactly one `shot_control_mode`:
 - `single_frame_i2v`: the subject state is stable and the shot needs only a camera move, ambient motion, or a small non-critical action. Use one approved source frame.
 - `first_last_frame`: the shot has a visible state A → state B and the result composition, product state, or contact relationship must be controlled. Use one approved start frame and one approved end frame.
 - `multi_keyframe_or_split`: the shot contains more than one primary action or the endpoint difference is too large for a reliable interpolation. Prefer separate 5–6 second sub-shots. Use intermediate keyframes only when the live tool explicitly supports them.
-- `motion_clone` is a legacy plan value, not a supported route. Faithful complex motion unsupported by the selected video mode uses `blocked_or_redesign`.
+- `motion_clone`: use `fly.motion.clone` (H3 QF) for faithful movement. Require exactly two approved references with input roles `characterImage` and `motionVideo` (up to 10 seconds). Record `live_model_mode_compatibility` with status `supported`, tool `fly.motion.clone`, model `H3 QF`, expected_reference_count 2. Send only these inputs and duration, no prompt or first-frame editing.
 - `blocked_or_redesign`: the live models cannot satisfy the required control mode, references, duration, resolution, or action structure. Explain the exact incompatibility and offer model change, shot split, or action redesign.
 
 Do not choose `first_last_frame` merely because two images exist. Do not choose `single_frame_i2v` merely because a previous workflow generated one keyframe.

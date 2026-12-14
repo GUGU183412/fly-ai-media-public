@@ -8,9 +8,9 @@ Read the preset's `requirement`: `prompt` needs text, `image` needs at least one
 
 ## Music generation
 
-`fly.music.generate` uses Suno V5.5. Supply `title`, `lyrics` and comma-separated `tags`; do not send image/audio references or voice-clone fields. Use audio cloning separately for speech.
+`fly.music.generate`: choose `model: "Suno V6"` explicitly for new tasks. Use `description` (1–3000 characters) with optional boolean `instrumental` for a musical idea or instrumental. Alternatively supply `title`, `lyrics` and comma-separated `tags` together; never mix modes. Suno V5.5 accepts only that custom format and remains the compatibility default when model is omitted. No references or voice-clone fields.
 
 - When the user gives custom lyrics, preserve their text, spacing and line breaks. Ask only for the missing choices needed to submit.
-- When the user gives one sentence, prepare the title, lyrics and style tags in Codex, preserving any lines the user says are fixed. Show the draft and get approval for it before any paid music submission. The CLI takes the resulting structured fields, not a separate `description`; no background draft service or extra credential is needed.
+- Confirm the description or custom fields before paying. For a one-sentence V5.5 request, draft and confirm the title, lyrics and style tags first. Do not rewrite an approved V6 description into lyrics.
 - Submit once with a stable `--idempotency-key`. Poll the saved task ID with `task poll`. A `downloadPending` response means the same task needs to be checked again; already saved tracks can be reused. Verify every returned audio file and provide the paths. Cover art is not a playable track.
 - If `MUSIC_SUBMISSION_UNCONFIRMED` reports no confirmed remote task ID, keep the local task record and stop. Reconcile the original request before trying a new key. Do not automatically submit a second music job.

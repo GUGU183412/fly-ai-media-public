@@ -172,8 +172,13 @@ const definitions = [
     },
     ['text', 'voice'],
   ),
-  capability('fly.music.generate', 'Generate music', 'Create a song with Suno V5.5 from a title, lyrics and style tags.', 'audio',
-    musicProperties, ['title', 'lyrics', 'tags']),
+  capability('fly.motion.clone', 'Transfer motion', 'H3 QF: one character image and one motion video up to 10 seconds. Original ratio, 720p.', 'video', {
+    model: { type: 'string', enum: ['H3 QF'], default: 'H3 QF' },
+    characterImage: referenceSchema(['image']), motionVideo: referenceSchema(['video']),
+    duration: { type: 'integer', minimum: 1, default: 5 },
+  }, ['characterImage', 'motionVideo']),
+  capability('fly.music.generate', 'Generate music', 'Suno V6: description with optional instrumental, or custom lyrics. Suno V5.5: custom lyrics only.', 'audio',
+    musicProperties),
   capability('fly.audio.generate', 'Generate spoken audio', 'Create spoken audio from language, speaker and delivery instructions.', 'audio', {
     prompt: { type: 'string', minLength: 1 }, model: { type: 'string', enum: [seedAudioModel], default: seedAudioModel },
     references: { type: 'array', maxItems: 6, items: referenceSchema(['image', 'audio']) }, seedAudio: seedAudioProperties,
@@ -202,6 +207,10 @@ definitions.push(capability(
 ))
 
 // Advertise the same model-specific constraints that the local validator enforces.
+definitions.find(item => item.name === 'fly.music.generate').inputSchema.oneOf = [
+  { required: ['model', 'description'], properties: { model: { const: 'Suno V6' }, title: false, lyrics: false, tags: false } },
+  { required: ['title', 'lyrics', 'tags'], properties: { description: false, instrumental: false } },
+]
 const videoSchema = definitions.find(item => item.name === 'fly.video.generate').inputSchema
 videoSchema.properties.aspectRatio.enum = [...new Set(Object.values(catalog.video.settings).flatMap(item => item.aspectRatios))]
 delete videoSchema.properties.resolution.default
@@ -351,8 +360,18 @@ const validators = {
     assertAllowedFields(input, ['text', 'model', 'voice'])
     return {
       text: requireText(input.text, 'Text'),
-      model: validateCatalogValue(input.model ?? catalog.audio.defaultModel, catalog.audio.models, 'Model'),
+      model: validateCatalogValue(input.model === 'QF Audio Clone' ? catalog.audio.defaultModel : input.model ?? catalog.audio.defaultModel, catalog.audio.models, 'Model'),
       voice: validateReference(input.voice, { label: 'Voice', mediaTypes: ['audio'] }),
+    }
+  },
+  'fly.motion.clone': input => {
+    assertAllowedFields(input, ['model', 'characterImage', 'motionVideo', 'duration'])
+    if (input.model !== undefined && input.model !== 'H3 QF') inputInvalid('Motion transfer requires H3 QF.')
+    if (input.duration !== undefined && (!Number.isSafeInteger(input.duration) || input.duration < 1)) inputInvalid('Duration must be a positive integer.')
+    return {
+      model: 'H3 QF', duration: input.duration ?? 5,
+      characterImage: validateReference(input.characterImage, { label: 'Character', mediaTypes: ['image'] }),
+      motionVideo: validateReference(input.motionVideo, { label: 'Motion', mediaTypes: ['video'] }),
     }
   },
   'fly.music.generate': validateMusic,

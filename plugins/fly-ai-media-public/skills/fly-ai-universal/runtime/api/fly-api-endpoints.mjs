@@ -48,6 +48,9 @@ export const flyApiEndpoints = Object.freeze({
     generate: 'https://www.runninghub.ai/openapi/v2/bytedance/dola-seed-audio-1.5/audio-generation',
   }),
   music: 'https://www.runninghub.ai/openapi/v2/rhart-audio/suno-v5.5/custom',
+  musicV6Single: 'https://www.runninghub.ai/openapi/v2/rhart-audio/suno-v6/single',
+  musicV6Custom: 'https://www.runninghub.ai/openapi/v2/rhart-audio/suno-v6/custom',
+  motion: 'https://www.runninghub.ai/openapi/v2/run/ai-app/2114615650174308354',
   operations: Object.freeze({
     decompose: Object.freeze({
       url: 'https://www.runninghub.ai/openapi/v2/dola-Seedream-5.0-pro/layer-decomposition',

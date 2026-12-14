@@ -1,6 +1,6 @@
 ---
 name: fly-ai-universal
-description: Create or process images, video, music, spoken audio and cloned voices through FLY API on Windows, macOS or Linux, without the FLY AI desktop application. Also use to configure FLY AI, explain models or presets, or recover FLY API tasks and generated assets.
+description: Create or process images, video, motion transfer, music, spoken audio and cloned voices through FLY API on Windows, macOS or Linux, without the FLY AI desktop application. Also use to configure FLY AI, explain models or presets, or recover FLY API tasks and generated assets.
 ---
 
 # FLY AI Universal
@@ -87,7 +87,8 @@ configuring a new computer. Refer to the service only as `FLY API`. Use
 - Read [references/capabilities.md](references/capabilities.md) when choosing a media operation or interpreting the live registry.
 - Read [references/model-and-tool-selection.md](references/model-and-tool-selection.md) when deciding between models, interpreting the roles of references, or choosing a dedicated image operation. These are recommendations, not additional capabilities or authorization for extra paid work.
 - Read [references/advanced-media-models.md](references/advanced-media-models.md) when preparing Banana 3, Seedream 5.5, HappyWan Standard, or Seed Audio 1.5 requests.
-- Read [references/presets-and-music.md](references/presets-and-music.md) when the task calls for an image preset or a song. For a one-sentence song idea, draft the title, lyrics and style in Codex and confirm them before submitting; do not send the one-sentence idea directly to the music command.
+- Read [references/presets-and-music.md](references/presets-and-music.md) when the task calls for an image preset or a song. Use explicit Suno V6 for new music unless another version is requested. Confirm the description or custom lyrics and style before paid submission.
+- For motion transfer (动作迁移/动作克隆), read the H3 QF contract in [capabilities](references/capabilities.md). Never substitute the regular MiniMax H3 QF video model.
 - Read [references/fly-api-contract.md](references/fly-api-contract.md) when constructing requests, polling tasks, handling errors, or consuming assets.
 
 ## Guardrails

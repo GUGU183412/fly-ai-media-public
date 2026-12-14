@@ -141,7 +141,13 @@ function validateVideoShotPlan(plan) {
   }
 
   if (plan.shot_control_mode === 'motion_clone') {
-    addError(errors, 'MOTION_CLONE_NOT_EXPOSED', 'shot_control_mode', 'Use the original environment for a legacy task or obtain approval for a compatible redesign.');
+    const live = plan.live_model_mode_compatibility;
+    if (live?.status !== 'supported' || live.tool !== 'fly.motion.clone' || live.model !== 'H3 QF' || live.expected_reference_count !== 2) {
+      addError(errors, 'MOTION_ROUTE_INVALID', 'live_model_mode_compatibility', 'Confirm H3 QF motion transfer with exactly two inputs.');
+    }
+    if (!Array.isArray(references) || references.length !== 2 || !['characterImage', 'motionVideo'].every(role => references.some(ref => ref?.input_role === role))) {
+      addError(errors, 'MOTION_INPUTS_REQUIRED', 'reference_selection', 'Approve one characterImage and one motionVideo.');
+    }
   }
 
   if (plan.shot_control_mode === 'blocked_or_redesign') {

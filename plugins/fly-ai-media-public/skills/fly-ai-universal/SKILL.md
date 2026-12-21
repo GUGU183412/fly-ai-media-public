@@ -7,6 +7,10 @@ description: Create or process images, video, motion transfer, music, spoken aud
 
 Operate FLY API directly from Codex. Do not start or require the FLY AI desktop application, a browser UI, or a local HTTP service.
 
+## Model selection
+
+For new work, use Banana 3 for edits and subject fidelity, GPT image 2.6 Sunburst for creative visuals, MiniMax H3 QF for economical simple video, HappyWan Standard for complex mixed references and Seedance 2.6 as an alternative (720p only). Respect approved models. Never replace an unavailable model without consent. Consult [parameters](references/capabilities.md) and specify the chosen model explicitly.
+
 ## Core workflow
 
 1. Run commands from the directory containing this `SKILL.md`, including when

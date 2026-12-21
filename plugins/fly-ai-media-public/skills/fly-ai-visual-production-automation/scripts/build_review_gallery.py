@@ -75,4 +75,3 @@ portal=root/'00-项目入口.html';s=portal.read_text(encoding='utf-8-sig') if p
 if '01-人工评审.html' not in s:s=s.replace('<nav>','<nav><a href="01-人工评审.html">✓ 开始人工评审</a>',1)
 portal.write_text(s,encoding='utf-8')
 print('Built review page:',len(items),'images; assets and saved decisions unchanged.')
-

@@ -1,3 +1,5 @@
+import { g26Endpoints } from './workbench-040/gpt-image-26.mjs'
+import { seedance26Endpoints } from './workbench-040/seedance26.mjs'
 import { banana3Endpoints } from './workbench-037/models.mjs'
 
 export const flyApiEndpoints = Object.freeze({
@@ -7,10 +9,7 @@ export const flyApiEndpoints = Object.freeze({
   image: Object.freeze({
     banana3: Object.freeze(banana3Endpoints),
     seedream55: Object.freeze({ edit: 'https://www.runninghub.ai/openapi/v2/dola-Seedream-5.5/image-to-image' }),
-    flare: Object.freeze({
-      generate: 'https://www.runninghub.ai/openapi/v2/rhart-image-g-2.5/flare/text-to-image',
-      edit: 'https://www.runninghub.ai/openapi/v2/rhart-image-g-2.5/flare/image-to-image',
-    }),
+    g26: Object.freeze(g26Endpoints),
     sunburst: Object.freeze({
       generate: 'https://www.runninghub.ai/openapi/v2/rhart-image-g-2.5/sunburst/text-to-image',
       edit: 'https://www.runninghub.ai/openapi/v2/rhart-image-g-2.5/sunburst/image-to-image',
@@ -32,11 +31,7 @@ export const flyApiEndpoints = Object.freeze({
       image: 'https://www.runninghub.ai/openapi/v2/run/ai-app/2089618609279025154',
       frames: 'https://www.runninghub.ai/openapi/v2/run/ai-app/2089615642378215425',
     }),
-    fast: Object.freeze({
-      text: 'https://www.runninghub.ai/openapi/v2/rhart-video/sparkvideo-2.0-mini/text-to-video',
-      image: 'https://www.runninghub.ai/openapi/v2/rhart-video/sparkvideo-2.0-mini/image-to-video',
-      multimodal: 'https://www.runninghub.ai/openapi/v2/rhart-video/sparkvideo-2.0-mini/multimodal-video',
-    }),
+    seedance26: Object.freeze(seedance26Endpoints),
     quality: Object.freeze({
       text: 'https://www.runninghub.ai/openapi/v2/bytedance/seedance-2.0-global/text-to-video',
       image: 'https://www.runninghub.ai/openapi/v2/bytedance/seedance-2.0-global/image-to-video',

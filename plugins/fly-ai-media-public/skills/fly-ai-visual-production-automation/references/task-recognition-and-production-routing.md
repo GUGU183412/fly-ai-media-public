@@ -14,7 +14,7 @@
 | `visual_concept_design`：需求驱动的视觉稿方案生成 | 参考竞品风格或自有品牌风格，提出完整视觉稿方案 | `full_visual_draft`，模型直接生成带排版与文字的整稿，LOGO 后加 |
 | `routine_visual_operation`：常规视觉处理 | 批量换色、局部修改、规格调整、文字/LOGO 更新或其他明确的视觉操作 | `standard_operation`，按具体要求执行正常处理与审核流程 |
 
-第二类即使包含复杂排版，也不因复杂度被自动拆层。详见 [visual-concept-generation.md](visual-concept-generation.md)。两类均沿用默认 Codex＋FLY AI Banana 2 对比及首次范围批准，用户指定模型优先。同一批可包含两类模块，各自标记。其他图片需求按实际意图规划，不强行归入这两类。
+第二类即使包含复杂排版，也不因复杂度被自动拆层。详见 [visual-concept-generation.md](visual-concept-generation.md)。两类均沿用默认 Codex＋FLY AI (GPT image 2.6 Sunburst for creative visuals, Banana 3 for faithful edits) 对比及首次范围批准，用户指定模型优先。同一批可包含两类模块，各自标记。其他图片需求按实际意图规划，不强行归入这两类。
 
 ## 常规视觉处理：保持流程轻量
 
@@ -86,6 +86,6 @@
 
 这只是结构示例，不预设所有项目的模块数、尺寸或字体。区分业务任务数、双模型候选数与最终导出文件数。
 
-将路线计划与现有生图方案一起呈现并请求批准，不增加一个重复批准环节：未指定模型时提议 Codex 原生生图＋FLY AI Banana 2；用户指定模型时按指定执行。已有授权覆盖时继续执行，不能把路线选择视为额外付费生成或无限重做授权。
+将路线计划与现有生图方案一起呈现并请求批准，不增加一个重复批准环节：未指定模型时提议 Codex 原生生图＋FLY AI (GPT image 2.6 Sunburst for creative visuals, Banana 3 for faithful edits)；用户指定模型时按指定执行。已有授权覆盖时继续执行，不能把路线选择视为额外付费生成或无限重做授权。
 
 计划中明确显示任务类型；视觉稿类还需显示风格来源及共享风格简报版本。将计划保存在现有 `production_plan` 中，字段见 [visual-task-schema.md](visual-task-schema.md)。局部反馈只更新对应模块/素材层；涉及路线改变时记录原因、影响范围并按已有授权处理。

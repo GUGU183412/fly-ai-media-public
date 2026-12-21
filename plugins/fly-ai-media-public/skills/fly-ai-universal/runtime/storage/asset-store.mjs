@@ -9,6 +9,7 @@ const extensionByMimeType = {
   'image/jpeg': '.jpg',
   'image/png': '.png',
   'image/webp': '.webp',
+  'image/gif': '.gif',
   [svgMimeType]: '.svg',
   'video/mp4': '.mp4',
   'video/quicktime': '.mov',

@@ -15,11 +15,13 @@ The CLI keeps Banana 2, one image, 2K as the existing generic default. For a new
 | Banana 2 | Balanced default; up to 6 references |
 | Banana 3 | Generation/editing, 1K/2K/4K/8K, up to 14 references at 15 MB each; optional search or a separate SVG layering mode |
 | Seedream 5.5 | Reference-based editing only; 1–10 images at up to 30 MB each; 1K/1.5K/2K/4K, optional PNG transparency |
-| GPT image 2.5 Flare (`Flare`) | New 2.5 generation/editing; up to 10 references, 50 MB per image, 20000 prompt characters |
+| GPT image 2.6 Sunburst | Creative generation or editing; 1–16 edit references, 50 MB each, 2–32000 prompt characters |
 | GPT image 2.5 Sunburst (`Sunburst`) | New 2.5 generation/editing; up to 10 references, 50 MB per image, 20000 prompt characters |
 
 Banana 2 ratios: `1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 5:4, 4:5, 21:9, 1:4, 4:1, 1:8, 8:1`.
-Flare and Sunburst: `1:1, 2:3, 3:2, 4:5, 5:4, 4:3, 3:4, 16:9, 9:16, 21:9, 9:21, 2:1, 1:2, 3:1, 1:3`.
+GPT image 2.6 Sunburst: use `gptImage26` for size (auto or widthxheight, multiples of 16), quality (auto/low/medium/high/xhigh/max), background and outputFormat. PNG/JPEG/WebP/GIF; SVG text-only. Transparency requires PNG/WebP. GIF: 2–16 frames, 20–2000 ms each. Use aspectRatio and resolution (1K/2K/4K) or an explicit size. Only use authorized maskUrl/markupUrl for reference edits; see capability schema.
+
+Both Sunburst versions: `1:1, 2:3, 3:2, 4:5, 5:4, 4:3, 3:4, 16:9, 9:16, 21:9, 9:21, 2:1, 1:2, 3:1, 1:3`.
 
 `fly.image.presets` lists 17 creative presets locally. Read [presets and music](presets-and-music.md) for selecting and applying one.
 For the new model-specific switches, see [advanced media models](advanced-media-models.md).
@@ -43,19 +45,20 @@ For the new model-specific switches, see [advanced media models](advanced-media-
 |---|---|---|---|
 | MiniMax H3 | 768P (default), 2K | 5–15 seconds | Text, first/last frames, multimodal |
 | MiniMax H3 QF | 480p, 720p (default), 1080p | 5–15 seconds | Text, one image, first/last images |
-| Seedance 2.0 Mini | 480p, 720p (default), 1080p | 4–15 seconds | Text, first/last frames, multimodal |
+| Seedance 2.6 | 720p only | 4–30 or -1 (smart) | Text, frames, multimodal, edit, extend |
 | Seedance 2.0 | 480p, 720p (default), 1080p | 4–15 seconds | Text, first/last frames, multimodal |
 | HappyWan Standard | 480p, 720p (default), 1080p | 2–45 seconds or `auto` | Reference-based generation, source video edit or extension |
 
-MiniMax H3 is the default video model: 768P, 5 seconds. Seedance 2.0 Mini
-remains the economical Seedance recommendation. Avoid fixed price or speed
+MiniMax H3 is the default video model: 768P, 5 seconds. Recommend MiniMax H3 QF for economical simple clips. Avoid fixed price or speed
 rankings without measured evidence.
 
 H3 and Seedance ratios: `adaptive, 16:9, 4:3, 1:1, 3:4, 9:16, 21:9`.
 H3 text-only adaptive becomes 16:9; frame video inherits the image ratio.
 Never submit unsupported ratios such as 4:5.
 
-For H3 and Seedance, zero images selects text, 1–2 images selects frames,
+Seedance 2.6: use `seedance26` options. Text requires a prompt; webSearch is text-only and opt-in. One or two images default to ordered frames (adaptive only, ≤30 MB each, prompt optional). Explicit omniReferenceTaskType reference keeps images independent. Multimodal requires a prompt, up to 30 images, 10 videos, 10 audio files (≤50 MB each, 2–30 s, ≤30 s per media group). Edit and extend require source video and adaptive ratio; edit requires duration -1 and ≥4 s video. Optional returnLastFrame, mp4/mov, bitrateMode, seed. Confirm personal media authorization.
+
+For H3 and Seedance 2.0, zero images selects text, 1–2 images selects frames,
 and more images or any video/audio selects multimodal. Limits: 9 images,
 3 videos, 3 audio references. H3 additionally requires images under 30 MB,
 videos under 50 MB, audio under 15 MB; audio/video references must be

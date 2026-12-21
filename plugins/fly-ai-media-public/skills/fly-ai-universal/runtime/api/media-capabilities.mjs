@@ -1,3 +1,4 @@
+import { seedance26Model, seedanceOptions, validateVideo26, g26Model, g26Schema, image26Request } from './workbench-040/models.mjs'
 import { FlyError } from '../core/errors.mjs'
 import { musicProperties, validateMusic } from './fly-api-music.mjs'
 import { compileImagePreset, getImagePreset, getImagePresetDefaults, getImagePresetInputError, imagePresets, portraitDimensions } from './image-presets-runtime.mjs'
@@ -18,9 +19,9 @@ import {
 } from './media-model-catalog.mjs'
 
 const catalog = getPublicModelCatalog()
-const imageModel = { type: 'string', enum: catalog.image.models, default: catalog.image.defaultModel, description: 'Flare and Sunburst are GPT image 2.5 API variants. Unqualified GPT image 2.5 is CLI-only.' }
+const imageModel = { type: 'string', enum: catalog.image.models, default: catalog.image.defaultModel, description: 'Sunburst denotes GPT image 2.5 Sunburst. Use GPT image 2.6 Sunburst for new creative work. Unqualified GPT image 2.5 is CLI-only.' }
 const imageResolutions = model => catalog.image.modelResolutions[model] ?? catalog.image.resolutions
-const imageSpecificProperties = { ...bananaProperties, seedream55: seedreamProperties }
+const imageSpecificProperties = { ...bananaProperties, gptImage26: g26Schema, seedream55: seedreamProperties }
 
 const referenceSchema = (mediaTypes) => ({
   type: 'object',
@@ -154,10 +155,10 @@ const definitions = [
       },
       aspectRatio: { type: 'string', enum: catalog.video.aspectRatios, default: 'adaptive' },
       resolution: { type: 'string', enum: catalog.video.resolutions, default: '768P' },
-      duration: { enum: catalog.video.settings[happyWanModel].durations, default: 5 },
+      duration: { enum: [...catalog.video.settings[happyWanModel].durations, -1], default: 5 },
       generateAudio: { type: 'boolean' },
       qfVideoMode: { type: 'string', enum: ['text-to-video', 'image-to-video', 'first-last-frame'] },
-      happyWan: happyWanProperties,
+      happyWan: happyWanProperties, seedance26: seedanceOptions,
     },
   ),
   capability(
@@ -193,7 +194,7 @@ const definitions = [
 const checkedPrompt = (value, model) => {
   const text = requireText(value, 'Prompt')
   const maximum = catalog.image.maxPromptLength[model] ?? (model === 'MiniMax H3' ? 20480 : Infinity)
-  if (text.length > maximum) inputInvalid(`Prompt exceeds ${maximum} characters for ${model}.`)
+  if ((model === g26Model ? Array.from(text).length : text.length) > maximum) inputInvalid(`Prompt exceeds ${maximum} characters for ${model}.`)
   return text
 }
 
@@ -223,9 +224,9 @@ videoSchema.allOf = Object.entries(catalog.video.settings).map(([model, config])
       aspectRatio: { enum: config.aspectRatios },
       ...(!model.startsWith('MiniMax H3') ? { generateAudio: { type: 'boolean', default: true } } : {}),
       references: model === 'MiniMax H3 QF' ? { maxItems: 2, items: referenceSchema(['image']) } :
-        model === happyWanModel ? { minItems: 1, maxItems: 70 } : { maxItems: 15 },
+        model === seedance26Model ? { maxItems: 50 } : model === happyWanModel ? { minItems: 1, maxItems: 70 } : { maxItems: 15 },
     },
-    required: model === happyWanModel ? ['references'] : ['prompt'],
+    required: model === seedance26Model ? [] : model === happyWanModel ? ['references'] : ['prompt'],
     ...(model.startsWith('MiniMax H3') ? { not: { required: ['generateAudio'] } } : {}),
   },
 }))
@@ -272,6 +273,17 @@ export const buildImagePrompt = (input) => input.presetId === undefined ? input.
   text: input.prompt ?? '', imageCount: input.references?.length ?? 0, aspectRatio: input.aspectRatio ?? '1:1',
 }), input.model)
 
+function checkedImageOptions(input, result) {
+  const out = newImageOptions(input, result)
+  if (out.model !== g26Model) {
+    if (input.gptImage26 !== undefined) inputInvalid('GPT image 2.6 options require GPT image 2.6 Sunburst.')
+    return out
+  }
+  const gptImage26 = input.gptImage26 === undefined ? {} : input.gptImage26
+  image26Request({ ...out, prompt: buildImagePrompt(out), gptImage26 }, out.references)
+  return { ...out, gptImage26 }
+}
+
 const validators = {
   'fly.image.generate': (input) => {
     assertAllowedFields(input, ['prompt', 'model', 'profile', 'count', 'aspectRatio', 'resolution', 'presetId', 'references', 'portrait', ...Object.keys(imageSpecificProperties)])
@@ -286,7 +298,7 @@ const validators = {
     if (input.presetId === undefined) {
       const svg = selection.model === banana3Model && input.banana3Mode === banana3SvgMode
       if ((!svg && input.references !== undefined) || input.portrait !== undefined) inputInvalid('Preset options require presetId. Use fly.image.edit for ordinary reference editing.')
-      return newImageOptions(input, { prompt: checkedPrompt(input.prompt, selection.model), ...selection, count,
+      return checkedImageOptions(input, { prompt: checkedPrompt(input.prompt, selection.model), ...selection, count,
         ...(svg ? { references: validateReferences(input.references, { maximum: catalog.image.maxReferences[banana3Model], mediaTypes: ['image'] }) } : {}),
         ...imageOutputSpec(input, selection.model) })
     }
@@ -309,13 +321,13 @@ const validators = {
       ...(input.portrait === undefined ? {} : { portrait: structuredClone(input.portrait) }),
     }
     buildImagePrompt(result)
-    return newImageOptions(input, result)
+    return checkedImageOptions(input, result)
   },
   'fly.image.edit': (input) => {
     assertAllowedFields(input, ['prompt', 'model', 'profile', 'references', 'aspectRatio', 'resolution', ...Object.keys(imageSpecificProperties)])
     const selection = resolvePublicMediaModel('image', input)
     if (input.banana3Mode === banana3SvgMode) inputInvalid('Use fly.image.generate for SVG layering.')
-    return newImageOptions(input, {
+    return checkedImageOptions(input, {
       prompt: checkedPrompt(input.prompt, selection.model),
       ...selection,
       references: validateReferences(input.references, {
@@ -327,8 +339,10 @@ const validators = {
     })
   },
   'fly.video.generate': (input) => {
-    assertAllowedFields(input, ['prompt', 'model', 'profile', 'references', 'aspectRatio', 'resolution', 'duration', 'generateAudio', 'qfVideoMode', 'happyWan'])
+    assertAllowedFields(input, ['prompt', 'model', 'profile', 'references', 'aspectRatio', 'resolution', 'duration', 'generateAudio', 'qfVideoMode', 'happyWan', 'seedance26'])
     const selection = resolvePublicMediaModel('video', input)
+    if (selection.model === seedance26Model) return validateVideo26(input, selection)
+    if (input.seedance26 !== undefined) inputInvalid('Seedance 2.6 options require Seedance 2.6.')
     if (selection.model === happyWanModel) return validateHappyWan(input, selection)
     if (input.happyWan !== undefined) inputInvalid('HappyWan options require HappyWan Standard.')
     const config = catalog.video.settings[selection.model]

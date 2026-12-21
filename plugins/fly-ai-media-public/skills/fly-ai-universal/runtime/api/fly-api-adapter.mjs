@@ -1,3 +1,4 @@
+import { seedance26Model, video26Request, g26Model, image26Request } from './workbench-040/models.mjs'
 import { FlyError } from '../core/errors.mjs'
 import sharp from 'sharp'
 import { composeImageOperation } from '../media/image-compositor.mjs'
@@ -112,6 +113,19 @@ const validatePreparedReferencesInput = (capability, input) => {
 }
 
 const validatePreparedMedia = async (input, references, inspectMediaImpl) => {
+  if (input.model === seedance26Model) {
+    const inspected = []
+    for (const ref of references) {
+      if (ref.mediaType === 'image') inspected.push(ref)
+      else {
+        const { durationSeconds } = await inspectMediaImpl({ mediaPath: ref.path })
+        if (!Number.isFinite(durationSeconds)) throw new FlyError('REFERENCE_DURATION_INVALID', 'Unknown media duration.')
+        inspected.push({ ...ref, durationSeconds })
+      }
+    }
+    video26Request(input, inspected)
+    return
+  }
   const imageLimit = imageReferenceLimits[input.model]
   if (imageLimit && references.some(ref => ref.size > imageLimit)) {
     throw new FlyError('REFERENCE_TOO_LARGE', `Each image reference must be at most ${imageLimit / 1024 ** 2} MB.`)
@@ -255,7 +269,7 @@ export const createFlyApiAdapter = ({
       }
       const references = await referenceStore.persist(taskId, validated.references)
       // New models inspect persisted input at submission, including after a retry. Do not decode it twice.
-      if (![happyWanModel, seedAudioModel].includes(validated.model)) await validatePreparedMedia(validated, references, inspectMediaImpl)
+      if (![happyWanModel, seedAudioModel, seedance26Model].includes(validated.model)) await validatePreparedMedia(validated, references, inspectMediaImpl)
       return { ...validated, references }
     },
 
@@ -299,6 +313,10 @@ export const createFlyApiAdapter = ({
           : validateMediaInput(capability, input)
         await validatePreparedMedia(validated, validated.references, inspectMediaImpl)
         const uploaded = await uploader.upload(flyApiKey, validated.references)
+        if (validated.model === seedance26Model) {
+          const { mode, body } = video26Request(validated, uploaded)
+          return normalizeNewModelResult(await client.create({ url: endpoints.video.seedance26[mode], flyApiKey, idempotencyKey, body }), validated)
+        }
         if (validated.model === happyWanModel || capability === 'fly.audio.generate') {
           const audio = capability === 'fly.audio.generate'
           return normalizeNewModelResult(await client.create({
@@ -380,7 +398,8 @@ export const createFlyApiAdapter = ({
         ? await uploader.upload(flyApiKey, validated.references)
         : []
       const prompt = buildImagePrompt(validated)
-      const newRequest = newImageRequest({ ...validated, prompt }, uploaded, endpoints)
+      const g26 = validated.model === g26Model ? image26Request({ ...validated, prompt }, uploaded) : null
+      const newRequest = g26 ? { url: endpoints.image.g26[g26.mode], body: g26.body } : newImageRequest({ ...validated, prompt }, uploaded, endpoints)
       const url = newRequest?.url ?? resolveFlyApiImageEndpoint({
         endpoints,
         profile: validated.profile,

@@ -17,7 +17,7 @@ For every video task, confirm goal, platform, exact pixel dimensions, aspect rat
 
 FLY API is the default video backend. Follow [execution and recovery](environment-setup.md) to discover and filter `fly.video.generate` choices by input route, reference type/count, exact duration, resolution, aspect ratio and audio. An absent or incompatible model is not exposed in this CLI; do not silently replace it. Use fly.motion.clone separately for H3 QF motion transfer with approved inputs.
 
-For `storyboard_to_i2v`, confirm models by stage: the static keyframe-image stage follows the approved image-provider policy (propose Codex native plus FLY AI Banana 2 comparison unless the user specifies a model), and the image-to-video stage uses the separately approved compatible FLY video model. A single approval may cover the full stage mapping only when both model choices and their specifications are shown explicitly.
+For `storyboard_to_i2v`, confirm models by stage: the static keyframe-image stage follows the approved image-provider policy (propose Codex native plus FLY AI (GPT image 2.6 Sunburst for creative visuals, Banana 3 for faithful edits) comparison unless the user specifies a model), and the image-to-video stage uses the separately approved compatible FLY video model. A single approval may cover the full stage mapping only when both model choices and their specifications are shown explicitly.
 
 Create TASK-NNN, SCENE-NN, and SHOT-NN records. A single clip still has SHOT-01. At minimum, each shot records sequence order, intended duration, static scene facts, product or subject identity, camera and motion intent, continuity requirement, audio intent, and visible restrictions.
 
@@ -124,7 +124,7 @@ Split the script into SCENE-NN and SHOT-NN. For each shot, establish:
 
 The shot board is the source of truth for order and continuity. Do not rely on filename ordering to assemble a video.
 
-For every shot, create `motion_reasoning` and select exactly one `shot_control_mode` using [video-shot-reasoning.md](video-shot-reasoning.md). A stable shot with camera or ambient motion may use `single_frame_i2v`. A controlled visible A → B state change may use `first_last_frame`. More than one main action requires `multi_keyframe_or_split`; faithful complex body movement may use `motion_clone` only with its required approved references; incompatible work uses `blocked_or_redesign`.
+For every shot, create `motion_reasoning` and select exactly one `shot_control_mode` using [video-shot-reasoning.md](video-shot-reasoning.md). A stable shot with camera or ambient motion may use `single_frame_i2v`. A controlled visible A → B state change may use `first_last_frame`. More than one main action requires `multi_keyframe_or_split`; incompatible work uses `blocked_or_redesign`.
 
 Under the default timing policy choose 5 seconds for one limited action or 6 seconds for material/contact response and a proof hold. A different script duration remains an explicit approved exception. Never inflate a supported 5- or 6-second action plan to 10 seconds.
 

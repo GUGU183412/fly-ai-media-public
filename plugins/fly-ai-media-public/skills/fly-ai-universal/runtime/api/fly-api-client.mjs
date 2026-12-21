@@ -15,7 +15,7 @@ const normalizeOutputMimeType = (value, url) => {
     mp3: 'audio/mpeg', mpeg: 'audio/mpeg', wav: 'audio/wav', m4a: 'audio/mp4',
     aac: 'audio/aac', ogg: 'audio/ogg', flac: 'audio/flac', opus: 'audio/opus',
     mp4: 'video/mp4', mov: 'video/quicktime', png: 'image/png',
-    jpeg: 'image/jpeg', jpg: 'image/jpeg', webp: 'image/webp', svg: svgMimeType, 'svg+xml': svgMimeType,
+    gif: 'image/gif', jpeg: 'image/jpeg', jpg: 'image/jpeg', webp: 'image/webp', svg: svgMimeType, 'svg+xml': svgMimeType,
     pcm: 'audio/pcm', l16: 'audio/pcm', ogg_opus: 'audio/ogg', txt: 'text/plain',
   }
   const lookup = (name) => Object.hasOwn(types, name) ? types[name] : undefined

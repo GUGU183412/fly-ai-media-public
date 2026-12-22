@@ -27,6 +27,7 @@ const publicBatchResult = (batch) => ({
   status: batch.status,
   jobs: batch.jobs.map((job) => ({
     name: job.name,
+    ...(job.taskId?{route:job.taskId.startsWith("app-")?"app":"direct"}:{}),
     ...(job.taskId ? { taskId: job.taskId } : {}),
     status: job.status,
     assets: job.assets ?? [],
@@ -118,6 +119,7 @@ export const createBatchEngine = ({
         index,
         result: await runtime.run(job.capability, job.input, {
           idempotencyKey: job.idempotencyKey,
+          ...(runtime.batchRoute?{batchRoute:batch.routes?.[index]??'direct'}:{}),
         }),
       })),
     )
@@ -203,6 +205,7 @@ export const createBatchEngine = ({
         id: idFactory(),
         idempotencyHash,
         api: 'FLY API',
+        ...(runtime.batchRoute?{routes:await runtime.batchRoute(jobs)}:{}),
         status: 'pending',
         createdAt: timestamp,
         updatedAt: timestamp,
@@ -270,7 +273,7 @@ export const createBatchEngine = ({
       for (const { index, result } of cancelled) {
         jobs[index] = result.ok
           ? { ...jobs[index], status: 'cancelled' }
-          : { ...jobs[index], status: 'failed', error: result.error }
+          : { ...jobs[index], error: result.error }
       }
       return publicBatchResult(await saveBatch({ ...batch, jobs }))
     },

@@ -1,3 +1,5 @@
+> Direct mode setup only. Skip when the App handles the request.
+
 # Configuration
 
 ## Required credential

@@ -1,11 +1,15 @@
 ---
 name: fly-ai-universal
-description: Create or process images, video, motion transfer, music, spoken audio and cloned voices through FLY API on Windows, macOS or Linux, without the FLY AI desktop application. Also use to configure FLY AI, explain models or presets, or recover FLY API tasks and generated assets.
+description: Create or process images, video, motion transfer, music, spoken audio and cloned voices through FLY API on Windows, macOS or Linux, using an available FLY AI App or independently. Also use to configure FLY AI, explain models or presets, or recover FLY API tasks and generated assets.
 ---
 
 # FLY AI Universal
 
-Operate FLY API directly from Codex. Do not start or require the FLY AI desktop application, a browser UI, or a local HTTP service.
+Use the bundled CLI for every FLY media job. Never require a separate gateway Skill, start an App, or read App credentials. For an explicit channel choice, put --route app or --route direct immediately after scripts/fly-ai.mjs on all commands. Otherwise use auto. FLY_AI_ROUTE sets the default.
+
+- Check node scripts/fly-ai.mjs route status before setup. Auto detects a running local App, verifies the session and checks each model and tool before submission. If absent, stopped or unsupported, use direct with its own configuration and the same model. Authorization errors, unexpected responses and uncertain submissions must stop. Never bypass them with a different channel.
+- In App mode, skip direct setup. Use the same CLI inputs and commands. Report the actual channel and local files. App task IDs start with app- and are always queried in the App. For an existing confirmed raw App task ID prepend app- once. Cancel App tasks in the App.
+- If DIRECT_DEPENDENCIES or DIRECT_NOT_READY occurs before submission, perform direct setup below for the affected request only. Never regenerate a batch or an uncertain task. Keep the original key, use task poll or batch wait for saved jobs. If SUBMISSION_UNCONFIRMED, reconcile history with the user. Never change the key or route to retry.
 
 ## Model selection
 
@@ -14,11 +18,11 @@ For new work, use Banana 3 for edits and subject fidelity, GPT image 2.6 Sunburs
 ## Core workflow
 
 1. Run commands from the directory containing this `SKILL.md`, including when
-   loaded from a plugin. Verify Node.js 20 or newer and npm. If package
+   loaded from a plugin. Verify Node.js 20 or newer and npm. Only for direct mode, if package
    dependencies are absent, run `npm ci --omit=dev --no-audit` there to install
    the native dependencies for the current platform.
 2. Run `node scripts/fly-ai.mjs system config-check` on first activation. It
-   reuses the existing FLY AI Universal configuration on this computer. If
+   checks the selected route. For direct setup use --route direct system config-check. Only for direct mode, if
    `credentialReady` is false, ask the user to run
    `node scripts/fly-ai.mjs onboard` in an interactive terminal. This command
    asks only for the FLY API Key. Wait for completion and rerun the check.
@@ -49,7 +53,7 @@ For new work, use Banana 3 for edits and subject fidelity, GPT image 2.6 Sunburs
 
 For two or more independent media jobs, use `batch run`. A batch may mix image,
 video, and audio jobs or contain many jobs of one type. Expand multi-image
-batch requests into separate count-1 image jobs so the 15-job limit also
+batch requests into separate count-1 image jobs so the concurrency limit (4 auto/App, 15 forced direct) also
 bounds remote concurrency. It queues overflow locally and polls active jobs concurrently
 for a bounded slice. Repeat `batch wait` while the batch status is `running`.
 
@@ -83,7 +87,7 @@ Every command writes one JSON object to stdout. Treat non-zero exit codes as fai
 
 Read [references/configuration.md](references/configuration.md) before
 configuring a new computer. Refer to the service only as `FLY API`. Use
-`onboard` for first activation. Use `configure` only to rotate the key and
+`onboard` for first direct activation. Use `configure` only to rotate the key and
 `media-dir configure` only to change the media directory.
 
 ## Capability and contract details

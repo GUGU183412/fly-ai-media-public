@@ -1,12 +1,12 @@
 import { readFile } from 'node:fs/promises'
 import { realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { createFlyApiAdapter } from '../runtime/api/fly-api-adapter.mjs'
+import { routed } from '../runtime/core/route.mjs'
 import { createBatchEngine } from '../runtime/core/batch-engine.mjs'
 import { createBatchStore } from '../runtime/core/batch-store.mjs'
 import { saveFlyApiCredential, saveMediaRoot } from '../runtime/core/config.mjs'
 import { FlyError } from '../runtime/core/errors.mjs'
-import { createFlyRuntime } from '../runtime/core/runtime.mjs'
+
 import { failureResult, successResult } from '../runtime/core/results.mjs'
 import { createRuntimePaths } from '../runtime/storage/paths.mjs'
 import { readSecretFromTerminal } from './read-secret.mjs'
@@ -149,15 +149,25 @@ const waitForTask = async ({
   return result
 }
 
-const getRuntime = async (dependencies) =>
-  dependencies.runtime ??
-  createFlyRuntime({
-    flyApi: dependencies.flyApi ?? createFlyApiAdapter({
-      ...(dependencies.fetchImpl ? { fetchImpl: dependencies.fetchImpl } : {}),
-    }),
-    env: dependencies.env,
-    ...(dependencies.fetchImpl ? { fetchImpl: dependencies.fetchImpl } : {}),
-  })
+const getRuntime = async (dependencies) => {
+  if (dependencies.runtime) return dependencies.runtime
+  const env = dependencies.env ?? process.env
+  const paths = createRuntimePaths({env})
+  let loaded
+  async function loadDirect(){
+    try {
+      const {createFlyRuntime} = await import('../runtime/core/runtime.mjs')
+      const {createFlyApiAdapter} = await import('../runtime/api/fly-api-adapter.mjs')
+      const options = dependencies.fetchImpl ? {fetchImpl: dependencies.fetchImpl} : {}
+      return createFlyRuntime({env, flyApi: dependencies.flyApi ?? createFlyApiAdapter(options), ...options})
+    } catch(e) {
+      if (e.code==='ERR_MODULE_NOT_FOUND') throw commandError('DIRECT_DEPENDENCIES','Run npm ci --omit=dev --no-audit in fly-ai-universal for direct mode.')
+      throw e
+    }
+  }
+  const direct=()=>loaded??=loadDirect()
+  return dependencies.flyApi ? direct() : routed({env,paths,direct,mode:dependencies.route})
+}
 
 const getBatchEngine = async (dependencies) => {
   if (dependencies.batchEngine) return dependencies.batchEngine
@@ -166,6 +176,7 @@ const getBatchEngine = async (dependencies) => {
   const paths = createRuntimePaths({ env })
   return createBatchEngine({
     runtime,
+    activeLimit: (dependencies.route || env.FLY_AI_ROUTE || 'auto').toLowerCase()==='direct' ? 15 : 4,
     batchStore: createBatchStore({ batchesDir: paths.batchesDir }),
   })
 }
@@ -174,6 +185,14 @@ export const runCli = async (argv, dependencies = {}) => {
   const readTextFile = dependencies.readTextFile ?? ((filePath) => readFile(filePath, 'utf8'))
 
   try {
+    if(argv[0]==='--route'){
+      dependencies={...dependencies,route:requireValue(argv,1,'--route')}
+      argv=argv.slice(2)
+    }
+    if(argv[0]==='route' && argv[1]==='status'){
+      const runtime=await getRuntime(dependencies)
+      return {result:successResult({output:await runtime.probe()}),exitCode:0}
+    }
     if (argv[0] === 'onboard' && argv.length === 1) {
       const env = dependencies.env ?? process.env
       const paths = createRuntimePaths({ env })

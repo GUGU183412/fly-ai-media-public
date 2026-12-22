@@ -35,7 +35,7 @@ Use project governance only when the user asks to create a project, organize mul
 
 ## Generation provider
 
-同插件仅在调用 FLY API 制作媒体时使用同级目录的 [`fly-ai-universal`](../fly-ai-universal/SKILL.md)。不要启动桌面客户端、打开生成网站或调用旧媒体网关。使用当前 CLI 返回的能力与参数；明确不支持时停在该环节，不静默换模型、换服务或重做。已有旧网关生成任务必须在其原环境续查，或由用户提供已下载素材；旧任务 ID 不交给通用 CLI。
+同插件仅在调用 FLY API 制作媒体时使用同级目录的 [`fly-ai-universal`](../fly-ai-universal/SKILL.md)。使用插件自带 CLI 自动检测本机 App 网关。未运行或不支持该能力时，提交前用同一模型直连 FLY API。按明确要求可指定 app 或 direct。无需另装网关技能，不自行启动 App。已提交任务沿用原通道和编号，状态不明时不重发。
 
 图片仍以 Codex 原生生图与 FLY AI（创意整稿 GPT image 2.6 Sunburst，保真编辑 Banana 3） 双模型对比作为建议，用户指定模型时按指定；视频默认使用 FLY API。双模型是经确认的两条独立路径，不自动替换任一路。对比、模型与规格选择、保存和续跑见 [environment-setup.md](references/environment-setup.md)。
 

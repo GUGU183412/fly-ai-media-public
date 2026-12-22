@@ -1,4 +1,4 @@
 interface:
   display_name: "FLY AI 视觉生产自动化"
-  short_description: "v3.4.12｜商品视觉稿、首轮评测和视频制作，按内容归档生产素材，按版本归档已验收成品"
+  short_description: "v3.4.13｜商品视觉稿、首轮评测和视频制作，按内容归档生产素材，按版本归档已验收成品"
   default_prompt: "使用 $fly-ai-visual-production-automation 处理商品视觉稿、首轮评测、制作或归档。生产素材按款式和内容分类，保留原名。线上成品先核对设计师验收，再按站点、版本、款式和交付用途归档。"

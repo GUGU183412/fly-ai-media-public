@@ -1,9 +1,9 @@
 {
-  "version": "3.4.12",
-  "released_at": "2026-12-21",
+  "version": "3.4.13",
+  "released_at": "2026-12-22",
   "name": "fly-ai-visual-production-automation",
   "changes": [
-    "商品卖点取证、创意排版、首轮评审与工作台 0.2.40 分图位选模"
+    "保留首轮流程，按用户最新反馈选择局部精修、视觉强化或重新策划，保留原稿与已通过图位"
   ],
   "previous_names": [
     "visual-production-automation"

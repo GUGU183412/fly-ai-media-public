@@ -1,9 +1,10 @@
 {
-  "version": "3.4.14",
+  "version": "3.4.15",
   "released_at": "2026-12-22",
   "name": "fly-ai-visual-production-automation",
   "changes": [
-    "媒体请求统一交由 Universal 自动选择 App 或直连，保留首版与按反馈精修规则"
+    "增加多模型对照、整套总览和紧凑评审，保留已评图片，统一轮次显示",
+    "支持复制评审明细和分步交接，Amazon 商品页预览需主动确认"
   ],
   "previous_names": [
     "visual-production-automation"

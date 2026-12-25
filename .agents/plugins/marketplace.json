@@ -1,7 +1,7 @@
 {
   "name": "fly-ai-media-public",
   "interface": {
-    "displayName": "FLY AI media"
+    "displayName": "FLY AI Media · 公开版"
   },
   "plugins": [
     {

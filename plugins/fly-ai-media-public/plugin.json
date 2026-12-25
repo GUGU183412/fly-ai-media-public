@@ -1,18 +1,18 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "fly-ai-media-public",
-  "description": "FLY API media and visual production in one Codex plugin.",
+  "description": "面向个人与外部用户：多媒体生成、视觉生产与评审。",
   "author": {
     "name": "FLY AI Team"
   },
   "extensions": {
     "com.openai": {
       "interface": {
-        "displayName": "FLY AI media",
+        "displayName": "FLY AI Media · 公开版",
         "composerIcon": "./assets/fly-ai-logo.png",
         "logo": "./assets/fly-ai-logo.png"
       }
     }
   },
-  "version": "0.4.1"
+  "version": "0.4.2"
 }
